@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ error_code }} | Placement Portal</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #26384c;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-container {
+            width: 100%;
+            max-width: 540px;
+            background: #ffffff;
+            border: 1px solid #e5ebf3;
+            border-radius: 14px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(33, 63, 101, 0.08);
+        }
+
+        .error-code {
+            color: #315c88;
+            font-size: 54px;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+
+        h1 {
+            color: #203f65;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #718198;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 22px;
+            background: #203f65;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .home-link:hover {
+            background: #315a83;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #e5ebf3;
+            color: #8190a2;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 500px) {
+
+            .error-container {
+                padding: 26px 20px;
+            }
+
+            .error-code {
+                font-size: 44px;
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard-theme.css') }}">
+
+</head>
+
+<body>
+
+    <main class="error-container">
+
+        <p class="error-code">
+            {{ error_code }}
+        </p>
+
+        <h1>{{ error_title }}</h1>
+
+        <p>
+            {{ error_message }}
+        </p>
+
+        <a href="{{ url_for('home') }}" class="home-link">
+            Back to Homepage
+        </a>
+
+        <div class="footer">
+
+            Placement Application Tracker
+
+            <br>
+
+            Career & Placement Management Portal
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

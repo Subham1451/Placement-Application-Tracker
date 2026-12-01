@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | Placement Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #26384c;
+            margin: 0;
+            padding: 32px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: #ffffff;
+            padding: 34px;
+            border: 1px solid #e5ebf3;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(33, 63, 101, 0.08);
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #e4ebf3;
+        }
+
+        h1, h2, h3 {
+            color: #203f65;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 8px;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #6b7b8f;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
+            background: #ffffff;
+            color: #203f65;
+            border: 1px solid #d6e0eb;
+            padding: 10px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .logout-button:hover {
+            background: #f0f5fb;
+        }
+
+        .profile-section {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f5f8fc;
+            border: 1px solid #e2eaf3;
+            border-radius: 12px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
+        }
+
+        .profile-item {
+            min-width: 0;
+        }
+
+        .profile-label {
+            display: block;
+            color: #718198;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .profile-value {
+            color: #203f65;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .section {
+            margin-top: 26px;
+            padding: 24px;
+            background: #fbfcfe;
+            border: 1px solid #e7edf5;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #344a63;
+        }
+
+        select {
+            display: block;
+            width: 100%;
+            padding: 12px 13px;
+            background: #ffffff;
+            color: #26384c;
+            border: 1px solid #d6e0eb;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #6b91bd;
+            box-shadow: 0 0 0 3px rgba(70, 119, 169, 0.12);
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #203f65;
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #315a83;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 18px;
+            border: 1px solid #e3eaf2;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 13px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e6ecf3;
+            font-size: 14px;
+        }
+
+        th {
+            background: #203f65;
+            color: #ffffff;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tr:nth-child(even) {
+            background: #f3f7fc;
+        }
+
+        tbody tr:hover {
+            background: #eaf2fb;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .success {
+            background: #eaf6ef;
+            color: #216b43;
+            border: 1px solid #cce9d6;
+            padding: 15px 18px;
+            border-radius: 8px;
+            margin: 20px 0;
+            line-height: 1.7;
+        }
+
+        .error {
+            background: #fff0ef;
+            color: #a7352d;
+            border: 1px solid #f2d1ce;
+            padding: 14px 17px;
+            border-radius: 8px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .status {
+            font-weight: 700;
+            color: #344a63;
+            white-space: nowrap;
+        }
+
+        .no-data {
+            color: #718198;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px;
+                border-radius: 10px;
+            }
+
+            .section, .profile-section {
+                padding: 17px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard-theme.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER AND LOGOUT -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Student Dashboard</h1>
+
+                <p class="subtitle">
+                    Welcome to your personal Placement Portal.
+                </p>
+
+            </div>
+
+            <form
+                action="{{ url_for('logout') }}"
+                method="POST"
+                class="logout-form"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+
+            </form>
+
+        </header>
+
+
+        <!-- STUDENT PROFILE -->
+
+        <section class="profile-section">
+
+            <h2>My Profile</h2>
+
+            <div class="profile-grid">
+
+                <div class="profile-item">
+
+                    <span class="profile-label">
+                        Student Name
+                    </span>
+
+                    <span class="profile-value">
+                        {{ student.full_name }}
+                    </span>
+
+                </div>
+
+                <div class="profile-item">
+
+                    <span class="profile-label">
+                        Roll Number
+                    </span>
+
+                    <span class="profile-value">
+                        {{ student.roll_no }}
+                    </span>
+
+                </div>
+
+                <div class="profile-item">
+
+                    <span class="profile-label">
+                        Registered Email
+                    </span>
+
+                    <span class="profile-value">
+                        {{ student.email }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUCCESS AND ERROR MESSAGES -->
+
+        {% if application_number %}
+
+            <div class="success" role="status">
+
+                <strong>
+                    Your application has been submitted successfully!
+                </strong>
+
+                <br><br>
+
+                Your Application Number:
+
+                <strong>{{ application_number }}</strong>
+
+                <br>
+
+                Your application is now recorded in the system.
+
+            </div>
+
+        {% endif %}
+
+
+        {% if error %}
+
+            <div class="error" role="alert">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- APPLY TO A COMPANY -->
+
+        <section class="section">
+
+            <h2>Apply to a Company</h2>
+
+            <p class="subtitle">
+                Select the company and job role you wish to apply for.
+                Your registered student details will be used automatically.
+            </p>
+
+            <form
+                action="{{ url_for('apply_to_company') }}"
+                method="POST"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <label for="company_id">
+                    Select Company
+                </label>
+
+                <select
+                    id="company_id"
+                    name="company_id"
+                    required
+                >
+
+                    <option value="" disabled selected>
+                        Choose a company
+                    </option>
+
+                    {% for company in companies %}
+
+                        <option
+                            value="{{ company[0] }}"
+                            {% if company[3] <= 0 %}disabled{% endif %}
+                        >
+
+                            {{ company[1] }} -
+                            {{ company[2] }}
+
+                            {% if company[3] <= 0 %}
+
+                                (No openings available)
+
+                            {% else %}
+
+                                ({{ company[3] }} openings)
+
+                            {% endif %}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <button type="submit">
+                    Submit Application
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- MY APPLICATIONS -->
+
+        <section class="section">
+
+            <h2>My Applications</h2>
+
+            <p class="subtitle">
+                All applications submitted through your account
+                will automatically appear here.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Application Number</th>
+                            <th>Company</th>
+                            <th>Job Role</th>
+                            <th>Status</th>
+                            <th>Applied On</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                            <tr>
+
+                                <td>{{ application[0] }}</td>
+
+                                <td>{{ application[1] }}</td>
+
+                                <td>{{ application[2] }}</td>
+
+                                <td class="status">
+                                    {{ application[3] }}
+                                </td>
+
+                                <td>{{ application[4] }}</td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="5" class="no-data">
+                                    You have not submitted any applications yet.
+                                    Explore available companies and apply today!
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- AVAILABLE COMPANIES -->
+
+        <section class="section">
+
+            <h2>Available Companies</h2>
+
+            <p class="subtitle">
+                Explore companies registered by the Placement Manager.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Company ID</th>
+                            <th>Company Name</th>
+                            <th>Job Role</th>
+                            <th>Openings</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for company in companies %}
+
+                            <tr>
+
+                                <td>{{ company[0] }}</td>
+                                <td>{{ company[1] }}</td>
+                                <td>{{ company[2] }}</td>
+                                <td>{{ company[3] }}</td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="4" class="no-data">
+                                    No companies available at the moment.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>

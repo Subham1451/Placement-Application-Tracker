@@ -1,0 +1,37 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# SQLite databases and backups
+*.db
+*.sqlite
+*.sqlite3
+backups/
+
+# Private configuration and Flask instance data
+instance/
+.env
+.env.*
+
+# Logs and ZIP backups
+*.log
+*.zip
+
+# Editor files
+.vscode/
+# Local AI and development configuration
+.agents/
+.cursor/
+.jetro/
+.mcp.json
+.windsurfrules
+AGENT.md
+CLAUDE.md
+# Local development platform configuration
+.github/

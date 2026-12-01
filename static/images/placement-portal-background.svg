@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf4ff"/>
+      <stop offset="0.48" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#e8f2fc"/>
+    </linearGradient>
+    <linearGradient id="leftWash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1763a8" stop-opacity=".42"/>
+      <stop offset=".42" stop-color="#6db1e7" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8d8f2" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#8dbde4" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#6ba8d8" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3c8dcc" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="building" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#79a9cf" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#477eae" stop-opacity=".15"/>
+    </linearGradient>
+    <pattern id="windows" width="18" height="20" patternUnits="userSpaceOnUse">
+      <rect x="4" y="4" width="8" height="10" rx="1" fill="#ffffff" opacity=".44"/>
+    </pattern>
+    <pattern id="fineLines" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <path d="M0 0 V42" stroke="#ffffff" stroke-width="2" opacity=".5"/>
+    </pattern>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <!-- Light, uncluttered base -->
+  <rect width="1920" height="1200" fill="url(#base)"/>
+  <rect width="1180" height="780" fill="url(#leftWash)"/>
+
+  <!-- Soft upper-left geometric glass panels -->
+  <path d="M0 0H760L390 390H0Z" fill="#1c67a8" opacity=".13"/>
+  <path d="M0 0H520L225 300H0Z" fill="#2f80bd" opacity=".16"/>
+  <path d="M0 260L245 0H520L170 380Z" fill="url(#glass)"/>
+  <path d="M70 0H430L760 330H390Z" fill="#6aa9d7" opacity=".10"/>
+  <path d="M0 430L430 0H690L260 500Z" fill="#8ec4e9" opacity=".13"/>
+  <path d="M0 610L610 0H800L190 620Z" fill="#ffffff" opacity=".22"/>
+  <path d="M150 0L690 540M0 260L430 690M310 0L870 560" stroke="#ffffff" stroke-width="3" opacity=".44" fill="none"/>
+  <path d="M0 0H900V660H0Z" fill="url(#fineLines)" opacity=".24"/>
+
+  <!-- A soft clean central zone, keeping dashboard content readable -->
+  <ellipse cx="1160" cy="510" rx="800" ry="440" fill="#ffffff" opacity=".48" filter="url(#softBlur)"/>
+  <path d="M620 0H1920V780C1570 650 1350 670 1030 570C840 510 760 320 620 0Z" fill="#ffffff" opacity=".30"/>
+
+  <!-- Faint skyline / campus silhouette along the bottom only -->
+  <rect x="0" y="835" width="1920" height="365" fill="url(#bottomFade)"/>
+  <g fill="#8bb7d8" opacity=".13">
+    <rect x="0" y="1015" width="118" height="185"/>
+    <rect x="82" y="965" width="95" height="235"/>
+    <rect x="160" y="990" width="142" height="210"/>
+    <rect x="280" y="1035" width="95" height="165"/>
+    <rect x="1490" y="1000" width="110" height="200"/>
+    <rect x="1585" y="940" width="120" height="260"/>
+    <rect x="1695" y="980" width="90" height="220"/>
+    <rect x="1770" y="1020" width="150" height="180"/>
+  </g>
+  <g fill="url(#building)" opacity=".72">
+    <!-- left skyline -->
+    <path d="M0 1040H72V930H104V1040H126V900H205V1040H238V970H285V1040H330V1000H392V1200H0Z"/>
+    <path d="M150 1200V920H205V890H267V920H286V1200Z"/>
+    <path d="M330 1200V985H405V955H455V985H480V1200Z"/>
+    <!-- right campus buildings -->
+    <path d="M1190 1200V1010H1245V955H1305V1010H1340V1200Z"/>
+    <path d="M1310 1200V920H1380V875H1500V920H1530V1200Z"/>
+    <path d="M1480 1200V970H1550V935H1650V970H1680V1200Z"/>
+    <path d="M1650 1200V1010H1720V960H1805V1010H1840V1200Z"/>
+    <path d="M1780 1200V1040H1860V1000H1920V1200Z"/>
+  </g>
+  <g fill="url(#windows)" opacity=".68">
+    <path d="M82 965H177V1200H82Z"/>
+    <path d="M150 920H286V1200H150Z"/>
+    <path d="M330 985H480V1200H330Z"/>
+    <path d="M1310 920H1530V1200H1310Z"/>
+    <path d="M1480 970H1680V1200H1480Z"/>
+    <path d="M1650 1010H1840V1200H1650Z"/>
+  </g>
+
+  <!-- Soft foreground wave accents -->
+  <path d="M0 1080C310 980 530 1040 760 1110C990 1180 1190 1170 1410 1080C1620 995 1770 995 1920 1035V1200H0Z" fill="#7fb7e3" opacity=".12"/>
+  <path d="M0 1130C300 1040 520 1085 760 1150C1010 1220 1250 1200 1470 1125C1650 1065 1800 1060 1920 1090" stroke="#ffffff" stroke-width="5" opacity=".55" fill="none"/>
+  <path d="M0 1165C330 1075 550 1130 800 1185C1040 1235 1300 1220 1530 1145C1700 1090 1825 1090 1920 1115" stroke="#4c94ca" stroke-width="4" opacity=".18" fill="none"/>
+
+  <!-- Gentle vignette at the outer edge -->
+  <rect x="2" y="2" width="1916" height="1196" rx="12" fill="none" stroke="#d8e7f4" stroke-width="4" opacity=".45"/>
+</svg>

@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Application Tracker</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #26384c;
+            margin: 0;
+            padding: 28px 18px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: auto;
+            padding: 32px;
+            background: #ffffff;
+            border: 1px solid #e5ebf3;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(33, 63, 101, 0.08);
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e4ebf3;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #eaf2fb;
+            color: #285783;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .brand h1 {
+            color: #203f65;
+            font-size: 29px;
+            margin: 0 0 8px;
+        }
+
+        .brand p {
+            color: #687b91;
+            margin: 0;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .header-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 19px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .login-button {
+            background: #ffffff;
+            color: #203f65;
+            border: 1px solid #cbd9e8;
+        }
+
+        .login-button:hover {
+            background: #edf3fa;
+        }
+
+        .register-button {
+            background: #203f65;
+            color: #ffffff;
+            border: 1px solid #203f65;
+        }
+
+        .register-button:hover {
+            background: #315a83;
+        }
+
+        /* HERO */
+
+        .hero {
+            margin-top: 28px;
+            padding: 34px;
+            border-radius: 12px;
+            background: linear-gradient(
+                115deg,
+                #e8f2fc,
+                #f5f9fe 65%,
+                #e4effa
+            );
+            border: 1px solid #dce8f5;
+        }
+
+        .hero h2 {
+            color: #203f65;
+            font-size: 27px;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #60758d;
+            line-height: 1.8;
+            font-size: 15px;
+            margin: 0;
+            max-width: 750px;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section {
+            margin-top: 35px;
+        }
+
+        .section-heading {
+            color: #203f65;
+            font-size: 21px;
+            margin: 0 0 8px;
+        }
+
+        .section-description {
+            color: #6b7b8f;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* SUMMARY CARDS */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            padding: 23px;
+            background: #fbfcfe;
+            border: 1px solid #e2eaf3;
+            border-radius: 11px;
+            transition: 0.2s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(33, 63, 101, 0.08);
+        }
+
+        .summary-card p {
+            color: #718198;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .summary-card h3 {
+            color: #203f65;
+            font-size: 32px;
+            margin: 12px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-card.offers {
+            background: #f3f9f5;
+            border-color: #d8eadf;
+        }
+
+        .summary-card.offers h3 {
+            color: #28764e;
+        }
+
+        /* COMPANY SUMMARY */
+
+        .company-section {
+            margin-top: 34px;
+            padding: 25px;
+            background: #fbfcfe;
+            border: 1px solid #e7edf5;
+            border-radius: 12px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 20px;
+            border: 1px solid #e3eaf2;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+        }
+
+        th, td {
+            padding: 13px 14px;
+            text-align: left;
+            font-size: 13px;
+            border-bottom: 1px solid #e6ecf3;
+        }
+
+        th {
+            background: #203f65;
+            color: #ffffff;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f0f5fb;
+        }
+
+        tbody tr:hover {
+            background: #e8f1fb;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .opening-count {
+            color: #285783;
+            font-weight: 700;
+        }
+
+        .offer-count {
+            color: #28764e;
+            font-weight: 700;
+        }
+
+        .no-data {
+            color: #708198;
+            text-align: center;
+            padding: 22px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            border-top: 1px solid #e4ebf3;
+            margin-top: 35px;
+            padding-top: 22px;
+            text-align: center;
+            color: #8190a2;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px;
+                border-radius: 10px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .header-button {
+                flex: 1;
+            }
+
+            .brand h1 {
+                font-size: 24px;
+            }
+
+            .hero {
+                padding: 23px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                padding: 19px;
+            }
+
+            .company-section {
+                padding: 16px;
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard-theme.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER AND ACCOUNT ACCESS -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <span class="brand-tag">
+                    PLACEMENT MANAGEMENT SYSTEM
+                </span>
+
+                <h1>Placement Application Tracker</h1>
+
+                <p>
+                    Your gateway to placement opportunities
+                    and career progress.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="header-button login-button"
+                >
+                    Login
+                </a>
+
+                <a
+                    href="{{ url_for('register') }}"
+                    class="header-button register-button"
+                >
+                    Register
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="hero">
+
+            <h2>Welcome to the Placement Portal</h2>
+
+            <p>
+                Discover placement opportunities, explore registered
+                companies and monitor overall placement progress.
+
+                Students can create an account to apply for opportunities
+                and track their personal applications.
+
+                Authorised Placement Managers can log in to manage
+                placement activities and student applications.
+            </p>
+
+        </section>
+
+
+        <!-- PUBLIC PLACEMENT STATISTICS -->
+
+        <section class="section">
+
+            <h2 class="section-heading">
+                Placement at a Glance
+            </h2>
+
+            <p class="section-description">
+                An overview of the current placement activities
+                and opportunities available through this portal.
+            </p>
+
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <p>Registered Companies</p>
+
+                    <h3>{{ total_companies }}</h3>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <p>Available Openings</p>
+
+                    <h3>{{ total_openings }}</h3>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <p>Total Applications</p>
+
+                    <h3>{{ total_applications }}</h3>
+
+                </div>
+
+
+                <div class="summary-card offers">
+
+                    <p>Total Offers</p>
+
+                    <h3>{{ total_offers }}</h3>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- PUBLIC COMPANY-WISE SUMMARY -->
+
+        <section class="company-section">
+
+            <h2 class="section-heading">
+                Company-wise Placement Overview
+            </h2>
+
+            <p class="section-description">
+                Explore registered companies, available openings
+                and their overall application activity.
+            </p>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Company Name</th>
+
+                            <th>Job Role</th>
+
+                            <th>Available Openings</th>
+
+                            <th>Applications</th>
+
+                            <th>Offers</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for company in company_summary %}
+
+                            <tr>
+
+                                <td>{{ company[1] }}</td>
+
+                                <td>{{ company[2] }}</td>
+
+                                <td class="opening-count">
+                                    {{ company[3] }}
+                                </td>
+
+                                <td>{{ company[4] }}</td>
+
+                                <td class="offer-count">
+                                    {{ company[5] }}
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="5" class="no-data">
+                                    No companies have been registered yet.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <strong>Placement Application Tracker</strong>
+
+            <br>
+
+            Career & Placement Management Portal
+
+            <br>
+
+            Providing a connected platform for students
+            and authorised placement management.
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

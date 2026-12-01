@@ -1,0 +1,54 @@
+/* Shared corporate light theme for Student, Manager and Summary dashboards */
+
+body {
+    background-color: #edf4fc;
+    background-image: url("/static/images/placement-portal-background.svg");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Let the background subtly show through while keeping content readable. */
+.container {
+    background: rgba(255, 255, 255, 0.90);
+    border: 1px solid rgba(220, 232, 245, 0.95);
+    box-shadow: 0 14px 38px rgba(32, 63, 101, 0.10);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* Student and Manager content panels */
+.section {
+    background: rgba(250, 252, 255, 0.86);
+    border-color: rgba(220, 232, 245, 0.95);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* Summary-page content panels */
+.summary-section {
+    background: rgba(250, 252, 255, 0.86);
+    border-color: rgba(220, 232, 245, 0.95);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* Keep inputs and tables crisp against the decorative background. */
+input,
+select,
+table,
+.table-wrapper {
+    background-color: rgba(255, 255, 255, 0.97);
+}
+
+@media (max-width: 650px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.94);
+    }
+}

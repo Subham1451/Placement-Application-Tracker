@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | Placement Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #26384c;
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            padding: 35px;
+            background: #ffffff;
+            border: 1px solid #e5ebf3;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(33, 63, 101, 0.08);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #203f65;
+            font-size: 27px;
+            margin: 0 0 10px;
+        }
+
+        .heading p {
+            color: #718198;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #344a63;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d6e0eb;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #6b91bd;
+            box-shadow: 0 0 0 3px rgba(70, 119, 169, 0.12);
+        }
+
+        .hint {
+            display: block;
+            margin-top: 6px;
+            color: #718198;
+            font-size: 12px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #203f65;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #315a83;
+        }
+
+        .error {
+            color: #a7352d;
+            background: #fff0ef;
+            border: 1px solid #f2d1ce;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .success {
+            color: #216b43;
+            background: #eaf6ef;
+            border: 1px solid #cce9d6;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .links {
+            margin-top: 23px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .links a {
+            color: #285783;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 550px) {
+            .container {
+                padding: 23px;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard-theme.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+
+            <h1>Create Student Account</h1>
+
+            <p>
+                Register to explore placement opportunities
+                and track your applications.
+            </p>
+
+        </div>
+
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        {% if success %}
+
+            <div class="success">
+                {{ success }}
+            </div>
+
+        {% endif %}
+
+
+        <form action="{{ url_for('register') }}" method="POST">
+
+            <!-- CSRF SECURITY TOKEN -->
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+
+            <label for="full_name">Full Name</label>
+
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                value="{{ full_name or '' }}"
+                placeholder="Enter your full name"
+                maxlength="100"
+                autocomplete="name"
+                required
+            >
+
+
+            <label for="roll_no">Roll Number</label>
+
+            <input
+                type="text"
+                id="roll_no"
+                name="roll_no"
+                value="{{ roll_no or '' }}"
+                placeholder="Enter your roll number"
+                maxlength="50"
+                autocomplete="off"
+                required
+            >
+
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ email or '' }}"
+                placeholder="Enter your email address"
+                maxlength="254"
+                autocomplete="email"
+                required
+            >
+
+
+            <label for="password">Create Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a strong password"
+                minlength="12"
+                maxlength="128"
+                autocomplete="new-password"
+                required
+            >
+
+            <span class="hint">
+                Use at least 12 characters.
+            </span>
+
+
+            <label for="confirm_password">Confirm Password</label>
+
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Enter the same password again"
+                minlength="12"
+                maxlength="128"
+                autocomplete="new-password"
+                required
+            >
+
+
+            <button type="submit">
+                Create My Account
+            </button>
+
+        </form>
+
+
+        <div class="links">
+
+            Already have an account?
+
+            <a href="{{ url_for('student_login') }}">
+                Student Login
+            </a>
+
+            <br>
+
+            <a href="{{ url_for('home') }}">
+                &larr; Back to Homepage
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

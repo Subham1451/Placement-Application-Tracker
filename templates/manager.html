@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manager Dashboard | Placement Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #26384c;
+            margin: 0;
+            padding: 32px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: auto;
+            padding: 34px;
+            background: #ffffff;
+            border: 1px solid #e5ebf3;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(33, 63, 101, 0.08);
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #e4ebf3;
+        }
+
+        h1, h2 {
+            color: #203f65;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin: 0 0 9px;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #6b7b8f;
+            line-height: 1.6;
+        }
+
+        .manager-welcome {
+            color: #285783;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 0 7px;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
+            padding: 10px 17px;
+            background: #ffffff;
+            color: #203f65;
+            border: 1px solid #d6e0eb;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .logout-button:hover {
+            background: #f0f5fb;
+        }
+
+        .section {
+            margin-top: 26px;
+            padding: 24px;
+            background: #fbfcfe;
+            border: 1px solid #e7edf5;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #344a63;
+        }
+
+        input, select {
+            padding: 11px 12px;
+            background: #ffffff;
+            color: #26384c;
+            border: 1px solid #d6e0eb;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #6b91bd;
+            box-shadow: 0 0 0 3px rgba(70, 119, 169, 0.12);
+        }
+
+        .add-form input {
+            display: block;
+            width: 100%;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #203f65;
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #315a83;
+        }
+
+        .add-form button {
+            margin-top: 20px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 18px;
+            border: 1px solid #e3eaf2;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 12px 13px;
+            text-align: left;
+            border-bottom: 1px solid #e6ecf3;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #203f65;
+            color: #ffffff;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tr:nth-child(even) {
+            background: #f3f7fc;
+        }
+
+        tbody tr:hover {
+            background: #eaf2fb;
+        }
+
+        .update-form {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 0;
+        }
+
+        .update-form input {
+            width: 78px;
+            min-width: 65px;
+            padding: 9px;
+        }
+
+        .status-form {
+            min-width: 145px;
+            margin: 0;
+        }
+
+        .status-form select {
+            width: 100%;
+            margin-bottom: 7px;
+            padding: 9px;
+        }
+
+        .status-form button {
+            width: 100%;
+        }
+
+        .error {
+            color: #a7352d;
+            background: #fff0ef;
+            border: 1px solid #f2d1ce;
+            padding: 14px 17px;
+            border-radius: 8px;
+            margin: 18px 0;
+        }
+
+        .success {
+            color: #216b43;
+            background: #eaf6ef;
+            border: 1px solid #cce9d6;
+            padding: 14px 17px;
+            border-radius: 8px;
+            margin: 18px 0;
+        }
+
+        .status {
+            font-weight: 700;
+            color: #344a63;
+            white-space: nowrap;
+        }
+
+        .final-status {
+            color: #6b7b8f;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard-theme.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- MANAGER HEADER AND LOGOUT -->
+
+        <header class="top-header">
+
+            <div>
+
+                <p class="manager-welcome">
+                    Welcome, {{ manager_name }}
+                </p>
+
+                <h1>Placement Manager Dashboard</h1>
+
+                <p class="subtitle">
+                    Manage companies, placement openings and student applications.
+                </p>
+
+            </div>
+
+            <form
+                action="{{ url_for('logout') }}"
+                method="POST"
+                class="logout-form"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+
+            </form>
+
+        </header>
+
+
+        <!-- ADD NEW COMPANY -->
+
+        <section class="section">
+
+            <h2>Add a New Company</h2>
+
+            <p class="subtitle">
+                Register a company and specify its available job openings.
+            </p>
+
+            <form
+                action="{{ url_for('manager') }}"
+                method="POST"
+                class="add-form"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <label for="name">Company Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter company name"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="role">Job Role</label>
+
+                <input
+                    type="text"
+                    id="role"
+                    name="role"
+                    placeholder="Enter job role"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="openings">Number of Openings</label>
+
+                <input
+                    type="number"
+                    id="openings"
+                    name="openings"
+                    min="0"
+                    step="1"
+                    placeholder="Enter number of openings"
+                    required
+                >
+
+                <button type="submit">
+                    Add Company
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- SUCCESS AND ERROR MESSAGES -->
+
+        {% if error %}
+
+            <p class="error" role="alert">
+                {{ error }}
+            </p>
+
+        {% endif %}
+
+        {% if success %}
+
+            <p class="success" role="status">
+                Company added successfully!
+            </p>
+
+        {% endif %}
+
+        {% if opening_error %}
+
+            <p class="error" role="alert">
+                {{ opening_error }}
+            </p>
+
+        {% endif %}
+
+        {% if opening_updated %}
+
+            <p class="success" role="status">
+                Company openings updated successfully!
+            </p>
+
+        {% endif %}
+
+        {% if status_error %}
+
+            <p class="error" role="alert">
+                {{ status_error }}
+            </p>
+
+        {% endif %}
+
+        {% if status_updated %}
+
+            <p class="success" role="status">
+                Application status updated successfully!
+            </p>
+
+        {% endif %}
+
+
+        <!-- AVAILABLE COMPANIES -->
+
+        <section class="section">
+
+            <h2>Available Companies</h2>
+
+            <p class="subtitle">
+                View registered companies and manage their openings.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Company ID</th>
+                            <th>Company Name</th>
+                            <th>Job Role</th>
+                            <th>Openings</th>
+                            <th>Update Openings</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for company in companies %}
+
+                            <tr>
+
+                                <td>{{ company[0] }}</td>
+                                <td>{{ company[1] }}</td>
+                                <td>{{ company[2] }}</td>
+                                <td>{{ company[3] }}</td>
+
+                                <td>
+
+                                    <form
+                                        action="{{ url_for('update_openings', company_id=company[0]) }}"
+                                        method="POST"
+                                        class="update-form"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}"
+                                        >
+
+                                        <input
+                                            type="number"
+                                            name="openings"
+                                            min="0"
+                                            step="1"
+                                            value="{{ company[3] }}"
+                                            required
+                                        >
+
+                                        <button type="submit">
+                                            Update
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="5">
+                                    No companies available.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT APPLICATION MANAGEMENT -->
+
+        <section class="section">
+
+            <h2>Student Applications</h2>
+
+            <p class="subtitle">
+                Review applications and update student statuses.
+            </p>
+
+            <p class="subtitle">
+                Status progression:
+                Applied → Shortlisted → Offered or Rejected.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Application No.</th>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Company</th>
+                            <th>Job Role</th>
+                            <th>Applied On</th>
+                            <th>Current Status</th>
+                            <th>Update Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                            <tr>
+
+                                <td>{{ application[0] }}</td>
+                                <td>{{ application[1] }}</td>
+                                <td>{{ application[2] }}</td>
+                                <td>{{ application[3] }}</td>
+                                <td>{{ application[4] }}</td>
+                                <td>{{ application[6] }}</td>
+
+                                <td class="status">
+                                    {{ application[5] }}
+                                </td>
+
+                                <td>
+
+                                    {% if application[5] == "Applied" %}
+
+                                        <form
+                                            action="{{ url_for('update_application_status', app_id=application[0]) }}"
+                                            method="POST"
+                                            class="status-form"
+                                        >
+
+                                            <input
+                                                type="hidden"
+                                                name="csrf_token"
+                                                value="{{ csrf_token() }}"
+                                            >
+
+                                            <select
+                                                name="new_status"
+                                                required
+                                            >
+
+                                                <option value="Shortlisted">
+                                                    Shortlisted
+                                                </option>
+
+                                            </select>
+
+                                            <button type="submit">
+                                                Update Status
+                                            </button>
+
+                                        </form>
+
+                                    {% elif application[5] == "Shortlisted" %}
+
+                                        <form
+                                            action="{{ url_for('update_application_status', app_id=application[0]) }}"
+                                            method="POST"
+                                            class="status-form"
+                                        >
+
+                                            <input
+                                                type="hidden"
+                                                name="csrf_token"
+                                                value="{{ csrf_token() }}"
+                                            >
+
+                                            <select
+                                                name="new_status"
+                                                required
+                                            >
+
+                                                <option value="Offered">
+                                                    Offered
+                                                </option>
+
+                                                <option value="Rejected">
+                                                    Rejected
+                                                </option>
+
+                                            </select>
+
+                                            <button type="submit">
+                                                Update Status
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <span class="final-status">
+                                            Final Status
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="8">
+                                    No student applications received yet.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANAGER REPORTS NAVIGATION -->
+
+        <section class="section">
+
+            <h2>Placement Reports</h2>
+
+            <p class="subtitle">
+                View detailed company-wise application and offer statistics.
+            </p>
+
+            <a
+                href="{{ url_for('summary') }}"
+                style="
+                    display: inline-block;
+                    margin-top: 10px;
+                    padding: 11px 18px;
+                    background: #203f65;
+                    color: #ffffff;
+                    border-radius: 7px;
+                    text-decoration: none;
+                    font-size: 14px;
+                    font-weight: 600;
+                "
+            >
+                View Detailed Placement Summary &rarr;
+            </a>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>

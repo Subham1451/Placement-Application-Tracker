@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manager Login | Placement Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #26384c;
+            margin: 0;
+            padding: 25px 15px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            padding: 36px;
+            background: #ffffff;
+            border: 1px solid #e5ebf3;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(33, 63, 101, 0.08);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf2fb;
+            color: #203f65;
+            border-radius: 15px;
+            font-size: 30px;
+        }
+
+        h1 {
+            color: #203f65;
+            font-size: 27px;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #718198;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            background: #f0f5fb;
+            border: 1px solid #e0e9f3;
+            border-radius: 7px;
+            padding: 12px;
+            margin-bottom: 20px;
+            color: #52667e;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 7px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #344a63;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d6e0eb;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #6b91bd;
+            box-shadow: 0 0 0 3px rgba(70, 119, 169, 0.12);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #203f65;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #315a83;
+        }
+
+        .error {
+            color: #a7352d;
+            background: #fff0ef;
+            border: 1px solid #f2d1ce;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .links {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 2.2;
+        }
+
+        .links a {
+            color: #285783;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard-theme.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+
+            <div class="icon">
+                &#128274;
+            </div>
+
+            <h1>Placement Manager Login</h1>
+
+            <p class="subtitle">
+                Sign in to manage placement activities
+                and student applications.
+            </p>
+
+        </div>
+
+
+        <div class="notice">
+            This portal is exclusively for authorised
+            Placement Managers. Public registration is not available.
+        </div>
+
+
+        {% if error %}
+
+            <div class="error" role="alert">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <form action="{{ url_for('manager_login') }}" method="POST">
+
+            <!-- CSRF SECURITY TOKEN -->
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+
+            <label for="email">
+                Registered Manager Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your authorised email"
+                autocomplete="username"
+                required
+            >
+
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+
+            <button type="submit">
+                Login to Manager Dashboard
+            </button>
+
+        </form>
+
+
+        <div class="links">
+
+            <a href="{{ url_for('student_login') }}">
+                Student Login
+            </a>
+
+            <br>
+
+            <a href="{{ url_for('home') }}">
+                &larr; Back to Homepage
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+

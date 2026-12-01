@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Select Login Portal | Placement Tracker</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #26384c;
+            margin: 0;
+            padding: 30px 18px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            padding: 38px;
+            background: #ffffff;
+            border: 1px solid #e5ebf3;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(33, 63, 101, 0.08);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #eaf2fb;
+            color: #285783;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #203f65;
+            font-size: 30px;
+            margin: 0 0 12px;
+        }
+
+        .subtitle {
+            color: #718198;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .portal-card {
+            padding: 28px;
+            background: #fbfcfe;
+            border: 1px solid #e2eaf3;
+            border-radius: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 0.2s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-4px);
+            border-color: #b6cce2;
+            box-shadow: 0 8px 20px rgba(33, 63, 101, 0.09);
+        }
+
+        .portal-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e6f0fc;
+            color: #234e79;
+            border-radius: 14px;
+            font-size: 31px;
+            margin-bottom: 19px;
+        }
+
+        .portal-card h2 {
+            color: #203f65;
+            font-size: 20px;
+            margin: 0 0 12px;
+        }
+
+        .portal-card p {
+            color: #718198;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 22px;
+            flex-grow: 1;
+        }
+
+        .portal-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px 17px;
+            background: #203f65;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .portal-button:hover {
+            background: #315a83;
+        }
+
+        .registration-link {
+            margin-top: 28px;
+            text-align: center;
+            color: #718198;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .registration-link a {
+            color: #285783;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .registration-link a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e4ebf3;
+            color: #8190a2;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 24px;
+            }
+
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .portal-card {
+                padding: 24px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard-theme.css') }}">
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="heading">
+
+            <span class="brand-tag">
+                SECURE PORTAL ACCESS
+            </span>
+
+            <h1>Welcome Back</h1>
+
+            <p class="subtitle">
+                Choose your login portal to continue
+                to your respective dashboard.
+            </p>
+
+        </section>
+
+
+        <section class="portal-grid">
+
+            <!-- STUDENT PORTAL -->
+
+            <div class="portal-card">
+
+                <div class="portal-icon">
+                    &#127891;
+                </div>
+
+                <h2>Student Portal</h2>
+
+                <p>
+                    Access your student dashboard, explore available
+                    companies, apply for opportunities and track
+                    your application status.
+                </p>
+
+                <a
+                    href="{{ url_for('student_login') }}"
+                    class="portal-button"
+                >
+                    Student Login &rarr;
+                </a>
+
+            </div>
+
+
+            <!-- MANAGER PORTAL -->
+
+            <div class="portal-card">
+
+                <div class="portal-icon">
+                    &#128274;
+                </div>
+
+                <h2>Placement Manager Portal</h2>
+
+                <p>
+                    Access placement management tools, manage
+                    company openings, review student applications
+                    and monitor placement progress.
+                </p>
+
+                <a
+                    href="{{ url_for('manager_login') }}"
+                    class="portal-button"
+                >
+                    Manager Login &rarr;
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <div class="registration-link">
+
+            New student?
+
+            <a href="{{ url_for('register') }}">
+                Create a Student Account
+            </a>
+
+            <br>
+
+            <a href="{{ url_for('home') }}">
+                &larr; Back to Homepage
+            </a>
+
+        </div>
+
+
+        <footer class="footer">
+
+            Placement Application Tracker
+
+            <br>
+
+            Secure Student and Placement Management Portal
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
