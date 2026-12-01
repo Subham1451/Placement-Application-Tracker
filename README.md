@@ -1,4 +1,5 @@
 
+
 # Placement Application Tracker
 
 A web-based Placement Application Tracking System developed using Python, Flask, SQLite, HTML and CSS.
@@ -113,3 +114,7 @@ The local SQLite database, Flask secret key, logs, backups and environment-speci
 ## Author
 
 Subham Narayan Pattnayak
+
+# Placement-Application-Tracker
+A Flask-based Placement Application Tracking System with student and manager portals, SQLite database, authentication and placement reports.
+
