@@ -71,8 +71,6 @@ def get_secret_key():
 
     except OSError:
 
-        # Do not generate an unpersisted key:
-        # that would invalidate sessions on restart.
         raise RuntimeError(
             "Could not read or create the Flask secret key file."
         )
@@ -208,7 +206,6 @@ def get_current_user():
 
         cursor.execute("""
             SELECT
-
                 user_id,
                 full_name,
                 roll_no,
@@ -232,15 +229,10 @@ def get_current_user():
         return {
 
             "user_id": row[0],
-
             "full_name": row[1],
-
             "roll_no": row[2],
-
             "email": row[3],
-
             "role": row[4],
-
             "is_active": row[5]
 
         }
@@ -326,11 +318,8 @@ def home():
 
         cursor = connection.cursor()
 
-        # Company-wise public summary.
-
         cursor.execute("""
             SELECT
-
                 c.company_id,
                 c.name,
                 c.role,
@@ -354,7 +343,6 @@ def home():
                 ON c.company_id = a.company_id
 
             GROUP BY
-
                 c.company_id,
                 c.name,
                 c.role,
@@ -365,13 +353,9 @@ def home():
 
         company_summary = cursor.fetchall()
 
-        # Company totals.
-
         cursor.execute("""
             SELECT
-
                 COUNT(*),
-
                 COALESCE(SUM(openings), 0)
 
             FROM companies
@@ -382,11 +366,8 @@ def home():
         total_companies = company_totals[0]
         total_openings = company_totals[1]
 
-        # Application totals.
-
         cursor.execute("""
             SELECT
-
                 COUNT(*),
 
                 COALESCE(
@@ -513,8 +494,6 @@ def register():
             "confirm_password", ""
         )
 
-        # Input validation.
-
         if not full_name or not roll_no or not email:
 
             error = "Please fill in all required fields."
@@ -599,13 +578,11 @@ def register():
 
                     cursor.execute("""
                         INSERT INTO users (
-
                             full_name,
                             roll_no,
                             email,
                             password_hash,
                             role
-
                         )
 
                         VALUES (?, ?, ?, ?, 'student')
@@ -708,7 +685,6 @@ def student_login():
 
                 cursor.execute("""
                     SELECT
-
                         user_id,
                         password_hash
 
@@ -720,7 +696,6 @@ def student_login():
 
                     AND (
                         email = ? COLLATE NOCASE
-
                         OR roll_no = ? COLLATE NOCASE
                     )
                 """, (
@@ -822,7 +797,6 @@ def manager_login():
 
                 cursor.execute("""
                     SELECT
-
                         user_id,
                         password_hash
 
@@ -945,6 +919,35 @@ def manager():
                 "must not exceed 100 characters."
             )
 
+        # Prevent numbers in job roles.
+
+        elif any(character.isnumeric() for character in role):
+
+            error = (
+                "Job role cannot contain numbers. "
+                "Please enter a job title without numbers."
+            )
+
+        # Require at least one letter.
+
+        elif not any(character.isalpha() for character in role):
+
+            error = "Job role must contain at least one letter."
+
+        # Allow normal job-title symbols.
+
+        elif not all(
+            character.isalpha()
+            or character.isspace()
+            or character in "&/()+.-',#"
+            for character in role
+        ):
+
+            error = (
+                "Job role contains unsupported characters. "
+                "Use letters, spaces and common job-title symbols only."
+            )
+
         else:
 
             try:
@@ -965,17 +968,15 @@ def manager():
 
         cursor = connection.cursor()
 
-        # Add company only when validation passes.
+        # Add company only after validation succeeds.
 
         if request.method == "POST" and error is None:
 
             cursor.execute("""
                 INSERT INTO companies (
-
                     name,
                     role,
                     openings
-
                 )
 
                 VALUES (?, ?, ?)
@@ -994,28 +995,32 @@ def manager():
                 )
             )
 
-        # Retrieve companies.
+        # Retrieve all companies and their application counts.
 
         cursor.execute("""
             SELECT
+                c.company_id,
+                c.name,
+                c.role,
+                c.openings,
 
-                company_id,
-                name,
-                role,
-                openings
+                (
+                    SELECT COUNT(*)
+                    FROM applications AS a
+                    WHERE a.company_id = c.company_id
+                ) AS application_count
 
-            FROM companies
+            FROM companies AS c
 
-            ORDER BY company_id ASC
+            ORDER BY c.company_id ASC
         """)
 
         companies = cursor.fetchall()
 
-        # Retrieve applications.
+        # Retrieve all student applications.
 
         cursor.execute("""
             SELECT
-
                 a.app_id,
                 a.student_name,
                 a.roll_no,
@@ -1027,7 +1032,6 @@ def manager():
             FROM applications AS a
 
             JOIN companies AS c
-
                 ON a.company_id = c.company_id
 
             ORDER BY a.app_id ASC
@@ -1052,6 +1056,9 @@ def manager():
 
     success = request.args.get("added") == "1"
 
+    deleted = request.args.get("deleted") == "1"
+    delete_error = request.args.get("delete_error")
+
     opening_updated = (
         request.args.get("opening_updated") == "1"
     )
@@ -1070,6 +1077,8 @@ def manager():
         applications=applications,
         error=error,
         success=success,
+        deleted=deleted,
+        delete_error=delete_error,
         opening_updated=opening_updated,
         opening_error=opening_error,
         status_updated=status_updated,
@@ -1079,7 +1088,146 @@ def manager():
 
 
 # ==================================================
-# 15. UPDATE COMPANY OPENINGS
+# 15. DELETE COMPANY
+# ==================================================
+
+@app.route(
+    "/manager/delete-company/<int:company_id>",
+    methods=["POST"]
+)
+@role_required("manager")
+def delete_company(company_id):
+
+    connection = None
+
+    try:
+
+        connection = get_connection()
+
+        # Keep the check and delete operation together.
+        connection.execute("BEGIN IMMEDIATE")
+
+        cursor = connection.cursor()
+
+        # Check whether the company exists.
+
+        cursor.execute("""
+            SELECT name
+
+            FROM companies
+
+            WHERE company_id = ?
+        """, (company_id,))
+
+        company = cursor.fetchone()
+
+        if company is None:
+
+            connection.rollback()
+
+            return redirect(
+                url_for(
+                    "manager",
+                    delete_error="The company could not be found."
+                )
+            )
+
+        company_name = company[0]
+
+        # Count linked student applications.
+
+        cursor.execute("""
+            SELECT COUNT(*)
+
+            FROM applications
+
+            WHERE company_id = ?
+        """, (company_id,))
+
+        application_count = cursor.fetchone()[0]
+
+        # Do not delete companies with applications.
+
+        if application_count > 0:
+
+            connection.rollback()
+
+            return redirect(
+                url_for(
+                    "manager",
+                    delete_error=(
+                        f'Cannot delete "{company_name}" because '
+                        f'{application_count} student application(s) '
+                        f'are linked to it. Application history has been preserved.'
+                    )
+                )
+            )
+
+        # Delete the company only if it has zero applications.
+
+        cursor.execute("""
+            DELETE FROM companies
+
+            WHERE company_id = ?
+        """, (company_id,))
+
+        if cursor.rowcount != 1:
+
+            connection.rollback()
+
+            return redirect(
+                url_for(
+                    "manager",
+                    delete_error="The company could not be deleted."
+                )
+            )
+
+        connection.commit()
+
+    except sqlite3.IntegrityError as error:
+
+        if connection is not None:
+            connection.rollback()
+
+        app.logger.warning(
+            "Company deletion blocked by database constraint: %s",
+            error
+        )
+
+        return redirect(
+            url_for(
+                "manager",
+                delete_error=(
+                    "This company cannot be deleted because related records exist."
+                )
+            )
+        )
+
+    except sqlite3.Error as error:
+
+        if connection is not None:
+            connection.rollback()
+
+        return database_error_response(
+            "Failed to delete company.",
+            error
+        )
+
+    finally:
+
+        if connection is not None:
+            connection.close()
+
+    return redirect(
+        url_for(
+            "manager",
+            deleted="1"
+        )
+    )
+
+
+# ==================================================
+# 16. UPDATE COMPANY OPENINGS
 # ==================================================
 
 @app.route(
@@ -1213,7 +1361,7 @@ def update_openings(company_id):
 
 
 # ==================================================
-# 16. UPDATE APPLICATION STATUS
+# 17. UPDATE APPLICATION STATUS
 # ==================================================
 
 @app.route(
@@ -1253,7 +1401,6 @@ def update_application_status(app_id):
 
         cursor.execute("""
             SELECT
-
                 a.company_id,
                 a.status,
                 c.openings
@@ -1261,7 +1408,6 @@ def update_application_status(app_id):
             FROM applications AS a
 
             JOIN companies AS c
-
                 ON a.company_id = c.company_id
 
             WHERE a.app_id = ?
@@ -1381,7 +1527,7 @@ def update_application_status(app_id):
 
 
 # ==================================================
-# 17. STUDENT DASHBOARD
+# 18. STUDENT DASHBOARD
 # ==================================================
 
 @app.route("/student", methods=["GET"])
@@ -1400,7 +1546,6 @@ def student():
 
         cursor.execute("""
             SELECT
-
                 company_id,
                 name,
                 role,
@@ -1417,7 +1562,6 @@ def student():
 
         cursor.execute("""
             SELECT
-
                 a.app_id,
                 c.name,
                 c.role,
@@ -1427,7 +1571,6 @@ def student():
             FROM applications AS a
 
             JOIN companies AS c
-
                 ON a.company_id = c.company_id
 
             WHERE a.user_id = ?
@@ -1468,7 +1611,7 @@ def student():
 
 
 # ==================================================
-# 18. APPLY TO A COMPANY
+# 19. APPLY TO A COMPANY
 # ==================================================
 
 @app.route("/student/apply", methods=["POST"])
@@ -1512,7 +1655,6 @@ def apply_to_company():
 
         cursor.execute("""
             SELECT
-
                 name,
                 role,
                 openings
@@ -1579,13 +1721,11 @@ def apply_to_company():
 
         cursor.execute("""
             INSERT INTO applications (
-
                 company_id,
                 student_name,
                 roll_no,
                 status,
                 user_id
-
             )
 
             VALUES (?, ?, ?, 'Applied', ?)
@@ -1638,7 +1778,7 @@ def apply_to_company():
 
 
 # ==================================================
-# 19. MANAGER-ONLY PLACEMENT SUMMARY
+# 20. MANAGER-ONLY PLACEMENT SUMMARY
 # ==================================================
 
 @app.route("/summary")
@@ -1657,7 +1797,6 @@ def summary():
 
         cursor.execute("""
             SELECT
-
                 c.company_id,
                 c.name,
                 c.role,
@@ -1678,11 +1817,9 @@ def summary():
             FROM companies AS c
 
             LEFT JOIN applications AS a
-
                 ON c.company_id = a.company_id
 
             GROUP BY
-
                 c.company_id,
                 c.name,
                 c.role,
@@ -1697,7 +1834,6 @@ def summary():
 
         cursor.execute("""
             SELECT
-
                 COUNT(*),
 
                 COALESCE(
@@ -1740,10 +1876,8 @@ def summary():
 
 
 # ==================================================
-# 20. CENTRAL EXCEPTION HANDLERS
+# 21. CENTRAL EXCEPTION HANDLERS
 # ==================================================
-
-# Handle any unhandled SQLite error.
 
 @app.errorhandler(sqlite3.Error)
 def handle_database_error(error):
@@ -1753,8 +1887,6 @@ def handle_database_error(error):
         error
     )
 
-
-# Handle CSRF validation errors.
 
 @app.errorhandler(CSRFError)
 def handle_csrf_error(error):
@@ -1776,8 +1908,6 @@ def handle_csrf_error(error):
     ), 400
 
 
-# Handle unauthorised access.
-
 @app.errorhandler(403)
 def handle_forbidden(error):
 
@@ -1791,8 +1921,6 @@ def handle_forbidden(error):
         )
     ), 403
 
-
-# Handle missing pages.
 
 @app.errorhandler(404)
 def handle_not_found(error):
@@ -1808,8 +1936,6 @@ def handle_not_found(error):
     ), 404
 
 
-# Handle malformed requests.
-
 @app.errorhandler(400)
 def handle_bad_request(error):
 
@@ -1823,8 +1949,6 @@ def handle_bad_request(error):
         )
     ), 400
 
-
-# Handle unexpected internal application errors.
 
 @app.errorhandler(500)
 def handle_internal_error(error):
@@ -1866,13 +1990,10 @@ def handle_internal_error(error):
 
 
 # ==================================================
-# 21. RUN THE APPLICATION
+# 22. RUN THE APPLICATION
 # ==================================================
 
 if __name__ == "__main__":
-
-    # Debug mode is OFF by default.
-    # Set FLASK_DEBUG=1 only when debugging locally.
 
     debug_mode = (
         os.environ.get("FLASK_DEBUG", "0") == "1"
